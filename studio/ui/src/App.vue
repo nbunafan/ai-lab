@@ -58,6 +58,8 @@ onBeforeUnmount(()=>window.removeEventListener('hashchange',route))
         </tbody>
       </table>
       <p>团队分类宏平均F1为{{percent(report.hybrid.team_macro_f1)}}。两套方案各用验证集确定草稿展示阈值。混合方案给出更多正确草稿，首条检索命中少1条。小样本的结果只用于比较这两套配置。</p>
+      <p>另一组60条模拟问题包含更易混淆的表述和相邻业务。原策略给出29条草稿，其中7条需要纠正。</p>
+      <a class="studyLink" href="/study/" target="_blank" rel="noopener">查看四种策略，逐条复盘错误 →</a>
     </template>
     <p v-else>尚未生成评测记录。</p>
   </dialog>

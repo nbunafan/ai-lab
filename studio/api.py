@@ -15,6 +15,7 @@ from .desk.knowledge import CARDS, BY_ID, TEAMS, VERSION
 from .waypoint.catalog import SITES, GATE, INDEX, at, THEMES
 from .waypoint.intent import Planner
 from .persistence import Store, DEFAULT_DB, ROOT, Conflict, pack
+from .review_policy import validate_settings
 
 log=logging.getLogger(__name__)
 STATIC=ROOT/"static"
@@ -53,6 +54,11 @@ class JourneyRequest(Strict):
 
 class TicketRequest(Strict):
     text:str=Field(min_length=2,max_length=600)
+
+
+class Trial(Strict):
+    minimum:float = Field(ge=0, le=0.28)
+    gap:float = Field(ge=0, le=0.04)
 
 
 class Action(Strict):
@@ -177,6 +183,34 @@ def create_app(db=DEFAULT_DB, models=None):
         if not path.exists():
             return {}
         return json.loads(path.read_text(encoding="utf8"))
+
+    def study_data():
+        path = ROOT / "reports" / "review60.json"
+        if not path.is_file():
+            raise HTTPException(503, detail="尚未生成策略对照数据。")
+        return json.loads(path.read_text(encoding="utf8"))
+
+    @app.get("/api/review-study")
+    def review_study():
+        return study_data()
+
+    @app.post("/api/review-study/validate")
+    def study_trial(body:Trial):
+        try:
+            return validate_settings(study_data()["validation"], body.minimum, body.gap)
+        except ValueError:
+            raise HTTPException(422, detail="请在验证集参数网格内选择阈值。")
+
+    @app.get("/api/review-study/question/{qid}")
+    def study_question(qid:str):
+        # A click pre-fills a draft, never sends the ticket or returns the expected label.
+        for row in study_data()["rows"]:
+            if row["id"] == qid:
+                return {"id": qid, "text": row["text"]}
+        raise HTTPException(404, detail="示例编号不存在。")
+
+    if (ROOT / "study").is_dir():
+        app.mount("/study", StaticFiles(directory=ROOT/"study", html=True), name="study")
 
     @app.get("/")
     def index():

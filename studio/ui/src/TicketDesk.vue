@@ -38,7 +38,18 @@ async function refresh(){
     if(rows.length)pick(rows.find(t=>t.id===activeId.value)||rows[0])
   }catch{problem.value='本地队列暂时不可用。'}
 }
-onMounted(refresh)
+onMounted(async()=>{
+  await refresh()
+  const id=new URLSearchParams(location.search).get('sample')
+  if(!id || !/^[RHO][0-9]{2}$/.test(id))return
+  try{
+    const example=await api<{text:string}>('review-study/question/'+id)
+    if(message.value===examples[0].text){
+      message.value=example.text
+      tip.value='已填入实验样例 '+id+'，可修改后分析。'
+    }
+  }catch{problem.value='未找到该实验样例。'}
+})
 async function add(){
   if(waiting.value||message.value.trim().length<2)return
   waiting.value=true;problem.value=''
@@ -85,7 +96,7 @@ function setLibrary(id:string){choose(id);show.value?.close()}
 <template>
 <section class="pageHead">
   <div><span class="eyebrow">TICKETDESK　/　云岸商店</span><h1>工单复核工作台</h1>
-  <p>按业务团队分流，核对来源，再记录人工判断。所有操作都保存在本机。</p></div>
+  <p>按业务团队分流，核对来源，再记录人工判断。<a class="studyLink" href="/study/" target="_blank" rel="noopener">复核策略实验 <ArrowUpRight/></a></p></div>
   <div class="row actions"><button class="soft" @click="show?.showModal()"><Library/>知识库 <span class="count">{{config.cards.length}}</span></button>
     <button class="soft" @click="exportLabels"><Download/>导出复核</button></div>
 </section>

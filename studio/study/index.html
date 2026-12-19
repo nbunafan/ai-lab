@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>TicketDesk · 复核策略实验</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<header><div class="frame line">
+<div class="brand"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>TicketDesk</div>
+<span class="crumb">复核策略实验</span><span class="grow"></span>
+<a id="back" href="/#/desk">回到工单台</a>
+<button id="save">导出评测</button></div></header>
+<main class="frame">
+<div class="hero"><div><div class="eyebrow">TICKETDESK　/　POLICY STUDY</div>
+<h1>哪些工单应该转人工？</h1>
+<p>固定政策库、检索排序和强制复核规则，只改变草稿放行条件。所有问题均为模拟数据。</p></div>
+<div class="tabs" role="group" aria-label="实验数据"><button id="testTab" aria-pressed="true">固定对照 · 60条</button><button id="valTab" aria-pressed="false">阈值练习 · 27条</button></div></div>
+<p id="loading" role="status">读取本地实验记录…</p>
+<div id="ready" hidden>
+<div id="fixed">
+<div class="cols">
+<section class="paper chart"><div class="line spread"><h2>四种复核策略</h2>
+<div class="legend"><span class="good">正确草稿</span><span class="bad">错误草稿</span><span class="hold">转人工</span></div></div>
+<div class="headbar"><span>点击选择</span><span>60条工单的处理结果</span><span>草稿正确率</span></div>
+<div id="methods"></div>
+<div class="insight"><b>分差条件挡住了什么？</b><span>与去掉分差相比，原策略多转人工4条。其中3条会生成错误草稿，另1条本可给出正确草稿。</span>
+<button id="delta" class="plain">看这4条 →</button></div>
+</section>
+<section class="paper goals"><div class="line spread"><h2 id="which">原策略</h2><b id="verdict" class="flag"></b></div>
+<p class="formula" id="formula"></p>
+<div id="checks"></div>
+<p class="small" id="risk"></p></section>
+</div>
+<section class="paper review">
+<div class="line spread wrap"><h2>逐条复盘</h2>
+<div class="switches"><select aria-label="样例分组" id="kind"><option value="all">全部分组</option><option value="routine">常规问题</option><option value="confusable">易混淆问题</option><option value="outside">库外问题</option></select>
+<select id="state" aria-label="处理结果"><option value="wrong">错误草稿</option><option value="changed">分差改变了判断</option><option value="sameTotal">原策略与双阈值不同</option><option value="correct">正确草稿</option><option value="held">转人工</option><option value="all">全部处理结果</option></select></div></div>
+<div class="records"><div class="rail">
+<div class="line spread"><span class="small" id="matches" aria-live="polite"></span><button class="plain" id="reset">查看全部</button></div>
+<div id="cases"></div></div><article id="case"></article></div>
+</section>
+<section class="note"><details><summary>怎么看分数、样本和验收条件？</summary>
+<p>原有的90条训练、27条验证和48条测试以外，新增常规、易混淆、库外各20条。库内40条中8条需要专员核实。正确知识出现在第一位的有30条，出现在前三位的有39条。四种策略共用这一组候选。</p>
+<p>只有允许给出草稿且首条依据与标注一致时，才算正确草稿。错误包括选错条目、库外误放和需专员核实却生成草稿。正确率以实际给出的草稿为分母。所有放行仅指生成内部草稿，仍需人工复核。</p>
+<p>融合分来自词频和语义检索的名次及分类先验，分差取前两名融合分之差。原策略使用语义分、词频分和分差，去掉分差仅移除最后一项。单阈值、双阈值分别在27条验证问题上选参。四种策略均未同时达到预设目标。</p>
+</details></section>
+</div>
+<div id="validation" hidden>
+<div class="cols trial">
+<section class="paper"><div class="line spread"><h2>在验证集上调整阈值</h2><button class="plain" id="standard">恢复双阈值</button></div>
+<p>先排除需要专员处理、多个问题、团队冲突等情况。再让第一名融合分和前两名分差同时达到下限，才会给出内部草稿。</p>
+<label for="score">第一名融合分下限 <output id="scoreVal"></output></label>
+<input type="range" id="score" min="0" step="1" aria-label="第一名融合分下限">
+<div class="line spread small"><span>0.000</span><span>0.280</span></div>
+<label for="gap">第一、二名分差下限 <output id="gapVal"></output></label>
+<input type="range" id="gap" min="0" step="1" aria-label="分差下限">
+<div class="line spread small"><span>0.000</span><span>0.040</span></div>
+<div class="line wrap"><button id="single">单阈值方案</button><button id="off">只用强制规则</button></div>
+</section>
+<section class="paper"><div class="line spread"><h2>27条验证结果</h2><span id="channel" class="small"></span></div>
+<div id="preview" aria-live="polite"></div>
+<p class="small">每条正确草稿加1分，错误草稿扣5分，转人工计0分。共99组参数。调整只作用于27条验证样例，60条固定对照和工作台配置保持不变。</p></section>
+</div>
+<section class="paper valbox"><h2>本次验证的逐条决定</h2><div class="valrow small"><span>模拟问题</span><span>首条</span><span>融合分 / 分差</span><span>决定与原因</span></div><div id="valRows"></div></section>
+</div>
+</div>
+<footer><span>AI Lab　/　TicketDesk</span><span>模拟政策 · 仅作内部复核演示</span></footer>
+</main>
+<!-- snapshot -->
+<script src="study.js"></script>
+</body></html>

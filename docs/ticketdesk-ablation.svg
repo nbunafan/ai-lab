@@ -1,0 +1,60 @@
+<svg width="1060" height="386" viewBox="0 0 1060 386" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">四种策略如何处理60条模拟工单？</title>
+<desc id="desc">依次为正确草稿、错误草稿、转人工。原策略22、7、31，去掉分差23、10、27，单阈值11、2、47，双阈值22、7、31。</desc>
+<rect x="0" y="0" width="1060" height="386" rx="21" fill="#F0F3FA"/>
+<text x="32" y="47" font-size="28" font-family="SimSun, Songti SC, serif" font-weight="700" fill="#112F43" text-anchor="start">固定检索排序，四种策略如何处理60条模拟工单？</text>
+<text x="1027" y="46" font-size="18" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="400" fill="#455E6B" text-anchor="end">常规、易混淆、库外各20条</text>
+<path d="M32 66 L1028 66" fill="none" stroke="#CDD7EA" stroke-width="1.5"/>
+<text x="32" y="99" font-size="19" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#455E6B" text-anchor="start">策略</text>
+<rect x="178" y="83" width="16" height="16" rx="3" fill="#076B61"/>
+<text x="201" y="99" font-size="18" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="400" fill="#455E6B" text-anchor="start">正确草稿</text>
+<rect x="326" y="83" width="16" height="16" rx="3" fill="#B44D2E"/>
+<text x="349" y="99" font-size="18" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="400" fill="#455E6B" text-anchor="start">错误草稿</text>
+<rect x="474" y="83" width="16" height="16" rx="3" fill="#7285A6"/>
+<text x="497" y="99" font-size="18" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="400" fill="#455E6B" text-anchor="start">转人工</text>
+<text x="725" y="99" font-size="19" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#455E6B" text-anchor="middle">正确 / 错误 / 转人工</text>
+<text x="940" y="99" font-size="19" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#455E6B" text-anchor="middle">库外转人工</text>
+<text x="32" y="137" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#112F43" text-anchor="start">原策略</text>
+<rect x="178" y="117" width="152.4" height="23" rx="2" fill="#076B61"/>
+<rect x="332" y="117" width="47.4" height="23" rx="2" fill="#B44D2E"/>
+<rect x="381" y="117" width="215.4" height="23" rx="2" fill="#7285A6"/>
+<text x="661" y="137" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#076B61" text-anchor="middle">22</text>
+<text x="725" y="137" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#B44D2E" text-anchor="middle">7</text>
+<text x="789" y="137" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#112F43" text-anchor="middle">31</text>
+<text x="693" y="136" font-size="18" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#6A808C" text-anchor="middle">/</text>
+<text x="757" y="136" font-size="18" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#6A808C" text-anchor="middle">/</text>
+<text x="940" y="137" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#334C98" text-anchor="middle">17 / 20</text>
+<text x="32" y="179" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#112F43" text-anchor="start">去掉分差</text>
+<rect x="178" y="159" width="159.4" height="23" rx="2" fill="#076B61"/>
+<rect x="339" y="159" width="68.4" height="23" rx="2" fill="#B44D2E"/>
+<rect x="409" y="159" width="187.4" height="23" rx="2" fill="#7285A6"/>
+<text x="661" y="179" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#076B61" text-anchor="middle">23</text>
+<text x="725" y="179" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#B44D2E" text-anchor="middle">10</text>
+<text x="789" y="179" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#112F43" text-anchor="middle">27</text>
+<text x="693" y="178" font-size="18" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#6A808C" text-anchor="middle">/</text>
+<text x="757" y="178" font-size="18" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#6A808C" text-anchor="middle">/</text>
+<text x="940" y="179" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#334C98" text-anchor="middle">16 / 20</text>
+<text x="32" y="221" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#112F43" text-anchor="start">单阈值</text>
+<rect x="178" y="201" width="75.4" height="23" rx="2" fill="#076B61"/>
+<rect x="255" y="201" width="12.4" height="23" rx="2" fill="#B44D2E"/>
+<rect x="269" y="201" width="327.4" height="23" rx="2" fill="#7285A6"/>
+<text x="661" y="221" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#076B61" text-anchor="middle">11</text>
+<text x="725" y="221" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#B44D2E" text-anchor="middle">2</text>
+<text x="789" y="221" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#112F43" text-anchor="middle">47</text>
+<text x="693" y="220" font-size="18" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#6A808C" text-anchor="middle">/</text>
+<text x="757" y="220" font-size="18" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#6A808C" text-anchor="middle">/</text>
+<text x="940" y="221" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#334C98" text-anchor="middle">19 / 20</text>
+<text x="32" y="263" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#112F43" text-anchor="start">双阈值</text>
+<rect x="178" y="243" width="152.4" height="23" rx="2" fill="#076B61"/>
+<rect x="332" y="243" width="47.4" height="23" rx="2" fill="#B44D2E"/>
+<rect x="381" y="243" width="215.4" height="23" rx="2" fill="#7285A6"/>
+<text x="661" y="263" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#076B61" text-anchor="middle">22</text>
+<text x="725" y="263" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#B44D2E" text-anchor="middle">7</text>
+<text x="789" y="263" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#112F43" text-anchor="middle">31</text>
+<text x="693" y="262" font-size="18" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#6A808C" text-anchor="middle">/</text>
+<text x="757" y="262" font-size="18" font-family="Segoe UI, Arial, sans-serif" font-weight="400" fill="#6A808C" text-anchor="middle">/</text>
+<text x="940" y="263" font-size="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#334C98" text-anchor="middle">16 / 20</text>
+<path d="M32 284 L1028 284" fill="none" stroke="#CDD7EA" stroke-width="1.5"/>
+<text x="32" y="325" font-size="22" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#334C98" text-anchor="start">仅去掉前两名的分差条件，多给出3条错误草稿和1条正确草稿。</text>
+<text x="32" y="360" font-size="19" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="400" fill="#455E6B" text-anchor="start">原策略与双阈值的三项总数相同。双阈值拦下了发票下载问题H19，却给库外保修问题O08生成了草稿。</text>
+</svg>

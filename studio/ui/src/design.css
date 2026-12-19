@@ -11,6 +11,8 @@ button:disabled{opacity:.52;cursor:not-allowed}
 svg.lucide{width:17px;height:17px;stroke-width:1.9;flex-shrink:0}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e6a14f;outline-offset:3px}
 .frame{max-width:1270px;padding:0 42px;margin:auto}
+.studyLink{display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-weight:650;text-underline-offset:3px}
+.studyLink svg{width:16px;height:16px}
 .nav{background:white;border-bottom:1px solid var(--line)}
 .navrow{gap:22px;min-height:68px}
 .brand{font-size:19px;letter-spacing:-.75px;font-weight:750;color:#20342d}
