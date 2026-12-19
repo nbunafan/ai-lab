@@ -1,0 +1,179 @@
+[
+  {
+    "query": "带孩子体验科学，步调轻松，必去星空剧场。",
+    "limits": {
+      "start": "09:30",
+      "minutes": 270,
+      "budget": 120,
+      "pace": "轻松",
+      "indoor": false,
+      "required": [
+        "space"
+      ],
+      "excluded": []
+    },
+    "scores": {
+      "space": 204,
+      "pottery": 130,
+      "library": 48,
+      "garden": 44,
+      "tower": 40,
+      "cafe": 36,
+      "market": 32,
+      "park": 28,
+      "print": 24,
+      "gallery": 20
+    },
+    "expected": {
+      "ok": true,
+      "states": 1029,
+      "score": 382,
+      "stops": [
+        {
+          "id": "library",
+          "name": "湖畔书屋",
+          "arrival": "09:38",
+          "entry": "09:38",
+          "leave": "10:20",
+          "walk": 8,
+          "wait": 0,
+          "price": 0,
+          "minutes": 42,
+          "indoor": true,
+          "detail": "靠窗读书，听雨，看湖景，适合安静休息。"
+        },
+        {
+          "id": "space",
+          "name": "星空剧场",
+          "arrival": "10:48",
+          "entry": "10:48",
+          "leave": "11:48",
+          "walk": 28,
+          "wait": 0,
+          "price": 38,
+          "minutes": 60,
+          "indoor": true,
+          "detail": "看天文球幕电影，做科学实验，认识行星和星座。"
+        },
+        {
+          "id": "pottery",
+          "name": "青瓷工坊",
+          "arrival": "11:57",
+          "entry": "11:57",
+          "leave": "13:27",
+          "walk": 9,
+          "wait": 0,
+          "price": 68,
+          "minutes": 90,
+          "indoor": true,
+          "detail": "教师指导体验拉坯、雕花与上釉，小朋友也能做杯子。"
+        }
+      ],
+      "end": "13:48",
+      "return_walk": 21,
+      "total": 258,
+      "walk": 66,
+      "wait": 0,
+      "price": 106,
+      "meters": 3502
+    }
+  },
+  {
+    "query": "下雨了，预算改成50元，保留星空剧场。",
+    "limits": {
+      "start": "09:30",
+      "minutes": 270,
+      "budget": 50,
+      "pace": "轻松",
+      "indoor": true,
+      "required": [
+        "space"
+      ],
+      "excluded": []
+    },
+    "scores": {
+      "space": 204,
+      "pottery": 126,
+      "library": 52,
+      "tower": 44,
+      "gallery": 40,
+      "cafe": 36,
+      "garden": 32,
+      "park": 28,
+      "market": 24,
+      "print": 20
+    },
+    "expected": {
+      "ok": true,
+      "states": 14,
+      "score": 256,
+      "stops": [
+        {
+          "id": "library",
+          "name": "湖畔书屋",
+          "arrival": "09:38",
+          "entry": "09:38",
+          "leave": "10:20",
+          "walk": 8,
+          "wait": 0,
+          "price": 0,
+          "minutes": 42,
+          "indoor": true,
+          "detail": "靠窗读书，听雨，看湖景，适合安静休息。"
+        },
+        {
+          "id": "space",
+          "name": "星空剧场",
+          "arrival": "10:48",
+          "entry": "10:48",
+          "leave": "11:48",
+          "walk": 28,
+          "wait": 0,
+          "price": 38,
+          "minutes": 60,
+          "indoor": true,
+          "detail": "看天文球幕电影，做科学实验，认识行星和星座。"
+        }
+      ],
+      "end": "12:13",
+      "return_walk": 25,
+      "total": 163,
+      "walk": 61,
+      "wait": 0,
+      "price": 38,
+      "meters": 3285
+    }
+  },
+  {
+    "query": "预算改成30元，必去青瓷工坊",
+    "limits": {
+      "start": "09:30",
+      "minutes": 270,
+      "budget": 30,
+      "pace": "轻松",
+      "indoor": true,
+      "required": [
+        "pottery",
+        "space"
+      ],
+      "excluded": []
+    },
+    "scores": {
+      "pottery": 204,
+      "space": 122,
+      "tower": 52,
+      "market": 48,
+      "cafe": 40,
+      "print": 36,
+      "library": 32,
+      "gallery": 28,
+      "garden": 24,
+      "park": 20
+    },
+    "expected": {
+      "ok": false,
+      "reason": "必去地点合计106元，至少还需76元。可提高预算或减少必去地点。",
+      "states": 0
+    }
+  }
+]

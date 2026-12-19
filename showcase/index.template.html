@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data: blob:; style-src 'unsafe-inline'; frame-src 'self' about:; connect-src 'none'; font-src data:; base-uri 'none'; form-action 'none'">
+<title>AI Lab · 交互作品集</title>
+<style>
+@@CSS@@
+</style>
+</head>
+<body class="onTrip">
+<header><div>
+ <div class="logo"><span class="symbol" aria-hidden="true"></span>AI Lab</div>
+ <nav aria-label="作品切换">
+  <button type="button" data-page="trip" aria-current="true">行程助手</button>
+  <button type="button" data-page="desk">工单复核</button>
+  <button type="button" data-page="vision">视觉评测</button>
+  <button type="button" data-page="campus">室内导航</button>
+ </nav>
+ <div class="links"><button id="about">项目说明</button><a target="_blank" rel="noopener" href="https://github.com/nbunafan/ai-lab">GitHub ↗</a></div>
+</div></header>
+<main>
+<section id="trip" aria-label="行程助手离线回放"><div class="container">
+<div class="intro line">
+<div><div class="eyebrow">WAYPOINT　/　行程回放</div>
+<h1>预算变了，怎样保留必去点？</h1>
+<p>09:30从南门出发，14:00前返回。拖动预算查看路线。</p></div>
+<div class="choices" role="group" aria-label="行程版本">
+<button data-s="0">初始行程</button><button data-s="1">雨天改线</button><button data-s="2">追加必去点</button>
+</div></div>
+<div class="grid">
+<div class="block mapblock">
+ <div class="line title"><h2>澄湾片区</h2><div class="toolbar small"><span><i class="dot must"></i>必去点</span><span><i class="dot"></i>入选点</span><span>模拟地图</span></div></div>
+ <div class="city" id="city">
+ <svg viewBox="-3 -2 184 116" aria-label="澄湾片区路线示意图" role="img">@@MAP@@
+ <polyline id="base" stroke="white" stroke-linejoin="round" fill="none" stroke-width="2.9"/>
+ <polyline id="trace" stroke="#087360" stroke-linejoin="round" fill="none" stroke-width="1.38" stroke-dasharray="2.6 1"/>
+ </svg>
+ </div><div class="footmap" id="mapinfo" aria-live="polite"></div>
+</div>
+<div class="block side">
+  <div class="req" id="query"></div>
+  <div class="slider">
+    <div class="line"><label for="budget">门票预算</label><div class="toolbar"><output id="amount" class="cost" for="budget"></output><button class="reset" id="reset">重置</button></div></div>
+    <div class="meter"><span>0元</span><input id="budget" min="0" max="180" step="1" value="50" type="range" aria-label="门票预算（元）"><span>180元</span></div>
+  </div>
+  <div id="summary" role="status"></div>
+  <div id="timeline"></div>
+</div></div>
+<div class="below">
+<div class="block"><div class="line"><h3>模型负责什么？</h3><a class="code" href="https://github.com/nbunafan/ai-lab/blob/main/studio/waypoint/intent.py" target="_blank" rel="noopener">意图解析 ↗</a></div>
+<p>Qwen3与规则提取主题和节奏，BGE匹配景点。14句模拟请求中，规则命中9句，模型命中8句，组合命中13句。组合仍将“刻印明信片”误判成亲子活动。</p></div>
+<div class="block"><div class="line"><h3>如何验证路线？</h3><a class="code" href="https://github.com/nbunafan/ai-lab/blob/main/studio/waypoint/solver.py" target="_blank" rel="noopener">求解代码 ↗</a></div>
+<p>动态规划按已访问地点和末站保留最早离开时刻。独立重算步行、停留、费用和返程时间。36组五地点算例与穷举的可行性和最优目标均一致。</p></div>
+</div>
+<footer><span>三条请求来自本地模型实测。每条请求用同一组景点分数，逐元预计算0至180元的路线。完整应用支持自由输入。</span>
+<a href="https://github.com/nbunafan/ai-lab/tree/main/studio" class="code" rel="noopener" target="_blank">运行完整应用 ↗</a></footer>
+</div></section></main>
+<dialog id="notes" aria-labelledby="aboutTitle"><div class="line"><h2 id="aboutTitle">项目说明</h2><button id="close" autofocus>关闭</button></div><div id="context"></div></dialog>
+<script id="casefile" type="application/json">@@PAYLOAD@@</script>
+<script id="pages" type="application/json">@@PAGES@@</script>
+<script>
+@@JS@@
+</script>
+</body>
+</html>
