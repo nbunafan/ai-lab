@@ -1,0 +1,1720 @@
+{
+  "train": 90,
+  "validation": 27,
+  "test": 48,
+  "settings": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "onnxruntime": "1.32.0",
+    "llama-cpp-python": "0.3.19",
+    "tokenizers": "0.23.3"
+  },
+  "hybrid": {
+    "gate": {
+      "semantic": 0.5,
+      "lexical": 0.08,
+      "gap": 0.015
+    },
+    "calibration": {
+      "total": 27,
+      "accepted_correct": 11,
+      "accepted_wrong": 0
+    },
+    "known": 36,
+    "unknown": 12,
+    "team_correct": 32,
+    "team_macro_f1": 0.8878,
+    "lexical_top1": 34,
+    "dense_top1": 34,
+    "top1": 33,
+    "top3": 36,
+    "drafts": 20,
+    "drafts_correct": 20,
+    "draft_precision": 1.0,
+    "coverage": 0.4167,
+    "unknown_held": 12,
+    "rows": [
+      {
+        "text": "银行账上已支出，但商品页还是让我支付",
+        "expected": "PAY-01",
+        "group": "PAY",
+        "lexical": "PAY-01",
+        "dense": "PAY-01",
+        "ranked": [
+          "PAY-01",
+          "PAY-02",
+          "BACK-02"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "钱都转过去了，订单怎么还显示待付呢",
+        "expected": "PAY-01",
+        "group": "PAY",
+        "lexical": "PAY-01",
+        "dense": "PAY-01",
+        "ranked": [
+          "PAY-01",
+          "PAY-03",
+          "PAY-02"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "同一件衣服被收了两回钱",
+        "expected": "PAY-02",
+        "group": "PAY",
+        "lexical": "PAY-02",
+        "dense": "PAY-02",
+        "ranked": [
+          "PAY-02",
+          "BACK-02",
+          "BACK-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实"
+        ]
+      },
+      {
+        "text": "一份订单对应两条扣费通知，怎么办",
+        "expected": "PAY-02",
+        "group": "PAY",
+        "lexical": "PAY-02",
+        "dense": "PAY-02",
+        "ranked": [
+          "PAY-02",
+          "PAY-03",
+          "PAY-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实"
+        ]
+      },
+      {
+        "text": "不小心点了购买，仓库还没打包，能撤回不",
+        "expected": "PAY-03",
+        "group": "PAY",
+        "lexical": "PAY-03",
+        "dense": "PAY-03",
+        "ranked": [
+          "PAY-03",
+          "BACK-01",
+          "BACK-02"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "家人已经买了，没发货的这单怎么取消掉",
+        "expected": "PAY-03",
+        "group": "PAY",
+        "lexical": "PAY-03",
+        "dense": "PAY-03",
+        "ranked": [
+          "PAY-03",
+          "ITEM-01",
+          "BACK-01"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "运单上次扫描还是上周，能帮忙催一催吗",
+        "expected": "SHIP-01",
+        "group": "PAY",
+        "lexical": "SHIP-01",
+        "dense": "SHIP-01",
+        "ranked": [
+          "SHIP-01",
+          "PAY-02",
+          "PAY-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "我的快递一直卡在一个地方",
+        "expected": "SHIP-01",
+        "group": "SHIP",
+        "lexical": "SHIP-01",
+        "dense": "SHIP-01",
+        "ranked": [
+          "SHIP-01",
+          "SHIP-02",
+          "SHIP-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "收件地址的楼号弄错，可以改派么",
+        "expected": "SHIP-02",
+        "group": "SHIP",
+        "lexical": "SHIP-02",
+        "dense": "SHIP-02",
+        "ranked": [
+          "SHIP-02",
+          "BILL-02",
+          "BACK-01"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "我明天搬家，包裹能改送新家吗",
+        "expected": "SHIP-02",
+        "group": "SHIP",
+        "lexical": "SHIP-02",
+        "dense": "SHIP-02",
+        "ranked": [
+          "SHIP-02",
+          "SHIP-03",
+          "SHIP-01"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "平台说妥投了，前台和邻居都没见到",
+        "expected": "SHIP-03",
+        "group": "PAY",
+        "lexical": "SHIP-03",
+        "dense": "PAY-03",
+        "ranked": [
+          "ITEM-01",
+          "SHIP-03",
+          "PAY-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "语义相似度偏低",
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "我在外地，为什么物流已经签收了",
+        "expected": "SHIP-03",
+        "group": "SHIP",
+        "lexical": "SHIP-03",
+        "dense": "SHIP-03",
+        "ranked": [
+          "SHIP-03",
+          "SHIP-01",
+          "SHIP-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实"
+        ]
+      },
+      {
+        "text": "开箱以后不合心意，该怎么寄回商家",
+        "expected": "BACK-01",
+        "group": "BACK",
+        "lexical": "BACK-01",
+        "dense": "BACK-01",
+        "ranked": [
+          "BACK-01",
+          "BACK-02",
+          "PAY-03"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "想走退货流程，在哪里填返件单号",
+        "expected": "BACK-01",
+        "group": "BACK",
+        "lexical": "BACK-01",
+        "dense": "BACK-01",
+        "ranked": [
+          "BACK-01",
+          "BACK-02",
+          "SHIP-02"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "退回的货早就收到了，怎么原路还没到账",
+        "expected": "BACK-02",
+        "group": "BACK",
+        "lexical": "BACK-02",
+        "dense": "BACK-02",
+        "ranked": [
+          "BACK-02",
+          "BACK-01",
+          "ITEM-01"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "已经显示退款完成，钱在什么地方",
+        "expected": "BACK-02",
+        "group": "BACK",
+        "lexical": "BACK-02",
+        "dense": "BACK-02",
+        "ranked": [
+          "BACK-02",
+          "PAY-01",
+          "BACK-01"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "到手就碎掉一角，能不能重新换一个",
+        "expected": "BACK-03",
+        "group": "SHIP",
+        "lexical": "BACK-03",
+        "dense": "BACK-03",
+        "ranked": [
+          "BACK-03",
+          "USER-02",
+          "SHIP-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队"
+        ]
+      },
+      {
+        "text": "订的是蓝色，箱子里却是黄色，发错货了",
+        "expected": "BACK-03",
+        "group": "BACK",
+        "lexical": "BACK-03",
+        "dense": "BACK-03",
+        "ranked": [
+          "BACK-03",
+          "PAY-03",
+          "BILL-02"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "购买后想拿给单位报销，发票开具入口在哪",
+        "expected": "BILL-01",
+        "group": "BILL",
+        "lexical": "BILL-01",
+        "dense": "BILL-01",
+        "ranked": [
+          "BILL-01",
+          "BILL-02",
+          "BILL-03"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "请问如何给这次购物开一张公司的票据",
+        "expected": "BILL-01",
+        "group": "BILL",
+        "lexical": "BILL-01",
+        "dense": "BILL-01",
+        "ranked": [
+          "BILL-01",
+          "BILL-02",
+          "BILL-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "抬头漏了两个字，之前的票还能作废重开么",
+        "expected": "BILL-02",
+        "group": "BILL",
+        "lexical": "BILL-02",
+        "dense": "BILL-02",
+        "ranked": [
+          "BILL-02",
+          "BILL-01",
+          "BILL-03"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "电子发票上纳税识别号错了一位需要改",
+        "expected": "BILL-02",
+        "group": "BILL",
+        "lexical": "BILL-01",
+        "dense": "BILL-02",
+        "ranked": [
+          "BILL-01",
+          "BILL-02",
+          "BILL-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "我邮箱里的发票文件误删了，希望补发",
+        "expected": "BILL-03",
+        "group": "BILL",
+        "lexical": "BILL-03",
+        "dense": "BILL-03",
+        "ranked": [
+          "BILL-03",
+          "BILL-02",
+          "BACK-03"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "上个月开过的票还能导出成PDF吗",
+        "expected": "BILL-03",
+        "group": "BILL",
+        "lexical": "BILL-03",
+        "dense": "BILL-01",
+        "ranked": [
+          "BILL-01",
+          "BILL-03",
+          "BILL-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "语义相似度偏低",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "登录页面提示已发送，手机上没有任何短信",
+        "expected": "USER-01",
+        "group": "USER",
+        "lexical": "USER-01",
+        "dense": "USER-01",
+        "ranked": [
+          "USER-01",
+          "USER-03",
+          "SHIP-03"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "进账户需要的那串数字始终没发到手机",
+        "expected": "USER-01",
+        "group": "USER",
+        "lexical": "USER-02",
+        "dense": "USER-01",
+        "ranked": [
+          "USER-01",
+          "PAY-03",
+          "BACK-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "之前绑定的号码已经销户，新卡怎么接过来",
+        "expected": "USER-02",
+        "group": "USER",
+        "lexical": "USER-02",
+        "dense": "USER-02",
+        "ranked": [
+          "USER-02",
+          "PAY-01",
+          "PAY-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实"
+        ]
+      },
+      {
+        "text": "手机号换了还要用老账号，如何办理",
+        "expected": "USER-02",
+        "group": "USER",
+        "lexical": "USER-02",
+        "dense": "USER-02",
+        "ranked": [
+          "USER-02",
+          "USER-03",
+          "USER-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实"
+        ]
+      },
+      {
+        "text": "半夜提醒在别的省份登录，没人用过我的手机",
+        "expected": "USER-03",
+        "group": "USER",
+        "lexical": "USER-03",
+        "dense": "USER-03",
+        "ranked": [
+          "USER-03",
+          "USER-01",
+          "USER-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实"
+        ]
+      },
+      {
+        "text": "我的账户好像被别人登进去了",
+        "expected": "USER-03",
+        "group": "USER",
+        "lexical": "USER-03",
+        "dense": "USER-03",
+        "ranked": [
+          "USER-03",
+          "BACK-02",
+          "USER-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实"
+        ]
+      },
+      {
+        "text": "想买的背包只剩灰色，蓝色什么时候补货",
+        "expected": "ITEM-01",
+        "group": "BACK",
+        "lexical": "ITEM-01",
+        "dense": "ITEM-01",
+        "ranked": [
+          "ITEM-01",
+          "BACK-03",
+          "PAY-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队"
+        ]
+      },
+      {
+        "text": "没抢到那款，有库存时能推个消息吗",
+        "expected": "ITEM-01",
+        "group": "ITEM",
+        "lexical": "ITEM-01",
+        "dense": "ITEM-01",
+        "ranked": [
+          "ITEM-01",
+          "PAY-03",
+          "BILL-03"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "平常穿大号，这款帽衫按什么标准选码",
+        "expected": "ITEM-02",
+        "group": "ITEM",
+        "lexical": "ITEM-02",
+        "dense": "ITEM-02",
+        "ranked": [
+          "ITEM-02",
+          "ITEM-03",
+          "BILL-02"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "胸围和肩宽的数据要去哪里对照",
+        "expected": "ITEM-02",
+        "group": "ITEM",
+        "lexical": "ITEM-02",
+        "dense": "ITEM-02",
+        "ranked": [
+          "ITEM-02",
+          "BACK-03",
+          "SHIP-03"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "衬衣是不是纯棉的，可以机洗吗",
+        "expected": "ITEM-03",
+        "group": "ITEM",
+        "lexical": "ITEM-03",
+        "dense": "ITEM-03",
+        "ranked": [
+          "ITEM-03",
+          "ITEM-02",
+          "BACK-03"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "这件毛衣允许低温烘干不",
+        "expected": "ITEM-03",
+        "group": "ITEM",
+        "lexical": "ITEM-03",
+        "dense": "ITEM-03",
+        "ranked": [
+          "ITEM-03",
+          "BACK-03",
+          "SHIP-03"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "你们支持分期付款吗",
+        "expected": "OUT",
+        "group": "PAY",
+        "lexical": "PAY-01",
+        "dense": "PAY-02",
+        "ranked": [
+          "PAY-02",
+          "PAY-01",
+          "BACK-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实",
+          "语义相似度偏低",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "怎么删除浏览记录",
+        "expected": "OUT",
+        "group": "BACK",
+        "lexical": "BACK-02",
+        "dense": "USER-03",
+        "ranked": [
+          "USER-03",
+          "SHIP-03",
+          "USER-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实",
+          "分类与首条知识分属不同团队",
+          "语义相似度偏低",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "周末附近有什么景点",
+        "expected": "OUT",
+        "group": "ITEM",
+        "lexical": "ITEM-01",
+        "dense": "SHIP-01",
+        "ranked": [
+          "ITEM-01",
+          "SHIP-02",
+          "SHIP-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "语义相似度偏低",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "可以加盟你们品牌吗",
+        "expected": "OUT",
+        "group": "ITEM",
+        "lexical": "SHIP-02",
+        "dense": "ITEM-03",
+        "ranked": [
+          "ITEM-01",
+          "SHIP-02",
+          "ITEM-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "语义相似度偏低",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "买三件减多少",
+        "expected": "OUT",
+        "group": "PAY",
+        "lexical": "PAY-02",
+        "dense": "PAY-03",
+        "ranked": [
+          "PAY-03",
+          "PAY-02",
+          "ITEM-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "语义相似度偏低",
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "为什么购物车打不开",
+        "expected": "OUT",
+        "group": "BILL",
+        "lexical": "BILL-03",
+        "dense": "PAY-03",
+        "ranked": [
+          "PAY-03",
+          "SHIP-01",
+          "BILL-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "语义相似度偏低",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "能帮我写一份Python程序吗",
+        "expected": "OUT",
+        "group": "SHIP",
+        "lexical": "BACK-01",
+        "dense": "BILL-03",
+        "ranked": [
+          "BILL-03",
+          "BACK-01",
+          "BILL-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "语义相似度偏低",
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "积分兑换规则在哪里看",
+        "expected": "OUT",
+        "group": "BILL",
+        "lexical": "ITEM-01",
+        "dense": "SHIP-02",
+        "ranked": [
+          "ITEM-01",
+          "SHIP-02",
+          "BILL-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "语义相似度偏低",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "可不可以寄到国外",
+        "expected": "OUT",
+        "group": "ITEM",
+        "lexical": "ITEM-01",
+        "dense": "BACK-01",
+        "ranked": [
+          "BACK-01",
+          "BACK-02",
+          "SHIP-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "语义相似度偏低",
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "礼品卡能转给朋友吗",
+        "expected": "OUT",
+        "group": "ITEM",
+        "lexical": "SHIP-02",
+        "dense": "PAY-02",
+        "ranked": [
+          "PAY-02",
+          "BACK-03",
+          "SHIP-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实",
+          "分类与首条知识分属不同团队",
+          "语义相似度偏低",
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "有学生打折活动吗",
+        "expected": "OUT",
+        "group": "ITEM",
+        "lexical": "SHIP-01",
+        "dense": "PAY-02",
+        "ranked": [
+          "PAY-01",
+          "PAY-03",
+          "SHIP-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "语义相似度偏低",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "如何开通店铺直播",
+        "expected": "OUT",
+        "group": "PAY",
+        "lexical": "ITEM-02",
+        "dense": "ITEM-01",
+        "ranked": [
+          "ITEM-01",
+          "ITEM-02",
+          "BILL-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "语义相似度偏低",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      }
+    ]
+  },
+  "lexical": {
+    "gate": {
+      "semantic": 0,
+      "lexical": 0.11,
+      "gap": 0.015
+    },
+    "calibration": {
+      "total": 27,
+      "accepted_correct": 6,
+      "accepted_wrong": 0
+    },
+    "known": 36,
+    "unknown": 12,
+    "team_correct": 32,
+    "team_macro_f1": 0.8878,
+    "lexical_top1": 34,
+    "dense_top1": null,
+    "top1": 34,
+    "top3": 36,
+    "drafts": 7,
+    "drafts_correct": 7,
+    "draft_precision": 1.0,
+    "coverage": 0.1458,
+    "unknown_held": 12,
+    "rows": [
+      {
+        "text": "银行账上已支出，但商品页还是让我支付",
+        "expected": "PAY-01",
+        "group": "PAY",
+        "lexical": "PAY-01",
+        "dense": null,
+        "ranked": [
+          "PAY-01",
+          "PAY-02",
+          "ITEM-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "钱都转过去了，订单怎么还显示待付呢",
+        "expected": "PAY-01",
+        "group": "PAY",
+        "lexical": "PAY-01",
+        "dense": null,
+        "ranked": [
+          "PAY-01",
+          "PAY-03",
+          "BACK-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "同一件衣服被收了两回钱",
+        "expected": "PAY-02",
+        "group": "PAY",
+        "lexical": "PAY-02",
+        "dense": null,
+        "ranked": [
+          "PAY-02",
+          "BACK-03",
+          "SHIP-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "一份订单对应两条扣费通知，怎么办",
+        "expected": "PAY-02",
+        "group": "PAY",
+        "lexical": "PAY-02",
+        "dense": null,
+        "ranked": [
+          "PAY-02",
+          "ITEM-01",
+          "PAY-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实"
+        ]
+      },
+      {
+        "text": "不小心点了购买，仓库还没打包，能撤回不",
+        "expected": "PAY-03",
+        "group": "PAY",
+        "lexical": "PAY-03",
+        "dense": null,
+        "ranked": [
+          "PAY-03",
+          "BACK-02",
+          "BILL-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "家人已经买了，没发货的这单怎么取消掉",
+        "expected": "PAY-03",
+        "group": "PAY",
+        "lexical": "PAY-03",
+        "dense": null,
+        "ranked": [
+          "PAY-03",
+          "ITEM-01",
+          "BACK-03"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "运单上次扫描还是上周，能帮忙催一催吗",
+        "expected": "SHIP-01",
+        "group": "PAY",
+        "lexical": "SHIP-01",
+        "dense": null,
+        "ranked": [
+          "SHIP-01",
+          "BACK-01",
+          "BACK-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "我的快递一直卡在一个地方",
+        "expected": "SHIP-01",
+        "group": "SHIP",
+        "lexical": "SHIP-01",
+        "dense": null,
+        "ranked": [
+          "SHIP-01",
+          "SHIP-02",
+          "PAY-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "收件地址的楼号弄错，可以改派么",
+        "expected": "SHIP-02",
+        "group": "SHIP",
+        "lexical": "SHIP-02",
+        "dense": null,
+        "ranked": [
+          "SHIP-02",
+          "BACK-01",
+          "BILL-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "我明天搬家，包裹能改送新家吗",
+        "expected": "SHIP-02",
+        "group": "SHIP",
+        "lexical": "SHIP-02",
+        "dense": null,
+        "ranked": [
+          "SHIP-02",
+          "SHIP-03",
+          "SHIP-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "平台说妥投了，前台和邻居都没见到",
+        "expected": "SHIP-03",
+        "group": "PAY",
+        "lexical": "SHIP-03",
+        "dense": null,
+        "ranked": [
+          "SHIP-03",
+          "ITEM-01",
+          "BILL-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实",
+          "分类与首条知识分属不同团队",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "我在外地，为什么物流已经签收了",
+        "expected": "SHIP-03",
+        "group": "SHIP",
+        "lexical": "SHIP-03",
+        "dense": null,
+        "ranked": [
+          "SHIP-03",
+          "SHIP-01",
+          "SHIP-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "开箱以后不合心意，该怎么寄回商家",
+        "expected": "BACK-01",
+        "group": "BACK",
+        "lexical": "BACK-01",
+        "dense": null,
+        "ranked": [
+          "BACK-01",
+          "BACK-02",
+          "BILL-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "想走退货流程，在哪里填返件单号",
+        "expected": "BACK-01",
+        "group": "BACK",
+        "lexical": "BACK-01",
+        "dense": null,
+        "ranked": [
+          "BACK-01",
+          "BACK-02",
+          "SHIP-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "退回的货早就收到了，怎么原路还没到账",
+        "expected": "BACK-02",
+        "group": "BACK",
+        "lexical": "BACK-02",
+        "dense": null,
+        "ranked": [
+          "BACK-02",
+          "BACK-01",
+          "USER-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "已经显示退款完成，钱在什么地方",
+        "expected": "BACK-02",
+        "group": "BACK",
+        "lexical": "BACK-02",
+        "dense": null,
+        "ranked": [
+          "BACK-02",
+          "BACK-01",
+          "PAY-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "到手就碎掉一角，能不能重新换一个",
+        "expected": "BACK-03",
+        "group": "SHIP",
+        "lexical": "BACK-03",
+        "dense": null,
+        "ranked": [
+          "BACK-03",
+          "USER-02",
+          "USER-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "订的是蓝色，箱子里却是黄色，发错货了",
+        "expected": "BACK-03",
+        "group": "BACK",
+        "lexical": "BACK-03",
+        "dense": null,
+        "ranked": [
+          "BACK-03",
+          "PAY-03",
+          "BILL-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "购买后想拿给单位报销，发票开具入口在哪",
+        "expected": "BILL-01",
+        "group": "BILL",
+        "lexical": "BILL-01",
+        "dense": null,
+        "ranked": [
+          "BILL-01",
+          "BILL-02",
+          "PAY-03"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "请问如何给这次购物开一张公司的票据",
+        "expected": "BILL-01",
+        "group": "BILL",
+        "lexical": "BILL-01",
+        "dense": null,
+        "ranked": [
+          "BILL-01",
+          "SHIP-03",
+          "BILL-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "抬头漏了两个字，之前的票还能作废重开么",
+        "expected": "BILL-02",
+        "group": "BILL",
+        "lexical": "BILL-02",
+        "dense": null,
+        "ranked": [
+          "BILL-02",
+          "BILL-01",
+          "BILL-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "电子发票上纳税识别号错了一位需要改",
+        "expected": "BILL-02",
+        "group": "BILL",
+        "lexical": "BILL-01",
+        "dense": null,
+        "ranked": [
+          "BILL-01",
+          "BILL-03",
+          "BILL-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "我邮箱里的发票文件误删了，希望补发",
+        "expected": "BILL-03",
+        "group": "BILL",
+        "lexical": "BILL-03",
+        "dense": null,
+        "ranked": [
+          "BILL-03",
+          "BILL-02",
+          "BILL-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "上个月开过的票还能导出成PDF吗",
+        "expected": "BILL-03",
+        "group": "BILL",
+        "lexical": "BILL-03",
+        "dense": null,
+        "ranked": [
+          "BILL-03",
+          "PAY-03",
+          "BILL-01"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "登录页面提示已发送，手机上没有任何短信",
+        "expected": "USER-01",
+        "group": "USER",
+        "lexical": "USER-01",
+        "dense": null,
+        "ranked": [
+          "USER-01",
+          "USER-03",
+          "SHIP-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "进账户需要的那串数字始终没发到手机",
+        "expected": "USER-01",
+        "group": "USER",
+        "lexical": "USER-02",
+        "dense": null,
+        "ranked": [
+          "USER-02",
+          "BACK-02",
+          "USER-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实",
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "之前绑定的号码已经销户，新卡怎么接过来",
+        "expected": "USER-02",
+        "group": "USER",
+        "lexical": "USER-02",
+        "dense": null,
+        "ranked": [
+          "USER-02",
+          "BILL-02",
+          "PAY-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实"
+        ]
+      },
+      {
+        "text": "手机号换了还要用老账号，如何办理",
+        "expected": "USER-02",
+        "group": "USER",
+        "lexical": "USER-02",
+        "dense": null,
+        "ranked": [
+          "USER-02",
+          "USER-01",
+          "USER-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "半夜提醒在别的省份登录，没人用过我的手机",
+        "expected": "USER-03",
+        "group": "USER",
+        "lexical": "USER-03",
+        "dense": null,
+        "ranked": [
+          "USER-03",
+          "USER-01",
+          "USER-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "我的账户好像被别人登进去了",
+        "expected": "USER-03",
+        "group": "USER",
+        "lexical": "USER-03",
+        "dense": null,
+        "ranked": [
+          "USER-03",
+          "BACK-02",
+          "USER-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实"
+        ]
+      },
+      {
+        "text": "想买的背包只剩灰色，蓝色什么时候补货",
+        "expected": "ITEM-01",
+        "group": "BACK",
+        "lexical": "ITEM-01",
+        "dense": null,
+        "ranked": [
+          "ITEM-01",
+          "BACK-03",
+          "BACK-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "没抢到那款，有库存时能推个消息吗",
+        "expected": "ITEM-01",
+        "group": "ITEM",
+        "lexical": "ITEM-01",
+        "dense": null,
+        "ranked": [
+          "ITEM-01",
+          "PAY-03",
+          "BACK-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "平常穿大号，这款帽衫按什么标准选码",
+        "expected": "ITEM-02",
+        "group": "ITEM",
+        "lexical": "ITEM-02",
+        "dense": null,
+        "ranked": [
+          "ITEM-02",
+          "USER-01",
+          "PAY-02"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "胸围和肩宽的数据要去哪里对照",
+        "expected": "ITEM-02",
+        "group": "ITEM",
+        "lexical": "ITEM-02",
+        "dense": null,
+        "ranked": [
+          "ITEM-02",
+          "USER-01",
+          "BACK-03"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "衬衣是不是纯棉的，可以机洗吗",
+        "expected": "ITEM-03",
+        "group": "ITEM",
+        "lexical": "ITEM-03",
+        "dense": null,
+        "ranked": [
+          "ITEM-03",
+          "BACK-02",
+          "USER-01"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "这件毛衣允许低温烘干不",
+        "expected": "ITEM-03",
+        "group": "ITEM",
+        "lexical": "ITEM-03",
+        "dense": null,
+        "ranked": [
+          "ITEM-03",
+          "SHIP-03",
+          "BILL-03"
+        ],
+        "accepted": true,
+        "reason": []
+      },
+      {
+        "text": "你们支持分期付款吗",
+        "expected": "OUT",
+        "group": "PAY",
+        "lexical": "PAY-01",
+        "dense": null,
+        "ranked": [
+          "PAY-01",
+          "PAY-02",
+          "BACK-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "怎么删除浏览记录",
+        "expected": "OUT",
+        "group": "BACK",
+        "lexical": "BACK-02",
+        "dense": null,
+        "ranked": [
+          "BACK-02",
+          "USER-01",
+          "SHIP-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "周末附近有什么景点",
+        "expected": "OUT",
+        "group": "ITEM",
+        "lexical": "ITEM-01",
+        "dense": null,
+        "ranked": [
+          "ITEM-01",
+          "SHIP-03",
+          "SHIP-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "文字证据不足"
+        ]
+      },
+      {
+        "text": "可以加盟你们品牌吗",
+        "expected": "OUT",
+        "group": "ITEM",
+        "lexical": "SHIP-02",
+        "dense": null,
+        "ranked": [
+          "SHIP-02",
+          "ITEM-01",
+          "BACK-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "买三件减多少",
+        "expected": "OUT",
+        "group": "PAY",
+        "lexical": "PAY-02",
+        "dense": null,
+        "ranked": [
+          "PAY-02",
+          "PAY-03",
+          "BILL-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "需要专员核实",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "为什么购物车打不开",
+        "expected": "OUT",
+        "group": "BILL",
+        "lexical": "BILL-03",
+        "dense": null,
+        "ranked": [
+          "BILL-03",
+          "SHIP-01",
+          "PAY-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "能帮我写一份Python程序吗",
+        "expected": "OUT",
+        "group": "SHIP",
+        "lexical": "BACK-01",
+        "dense": null,
+        "ranked": [
+          "BACK-01",
+          "BILL-03",
+          "ITEM-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "积分兑换规则在哪里看",
+        "expected": "OUT",
+        "group": "BILL",
+        "lexical": "ITEM-01",
+        "dense": null,
+        "ranked": [
+          "ITEM-01",
+          "ITEM-03",
+          "BACK-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "可不可以寄到国外",
+        "expected": "OUT",
+        "group": "ITEM",
+        "lexical": "ITEM-01",
+        "dense": null,
+        "ranked": [
+          "ITEM-01",
+          "BACK-01",
+          "BACK-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "礼品卡能转给朋友吗",
+        "expected": "OUT",
+        "group": "ITEM",
+        "lexical": "SHIP-02",
+        "dense": null,
+        "ranked": [
+          "SHIP-02",
+          "PAY-02",
+          "SHIP-03"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "有学生打折活动吗",
+        "expected": "OUT",
+        "group": "ITEM",
+        "lexical": "SHIP-01",
+        "dense": null,
+        "ranked": [
+          "SHIP-01",
+          "USER-03",
+          "BILL-02"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      },
+      {
+        "text": "如何开通店铺直播",
+        "expected": "OUT",
+        "group": "PAY",
+        "lexical": "ITEM-02",
+        "dense": null,
+        "ranked": [
+          "ITEM-02",
+          "ITEM-01",
+          "PAY-01"
+        ],
+        "accepted": false,
+        "reason": [
+          "分类与首条知识分属不同团队",
+          "文字证据不足",
+          "前两条证据接近"
+        ]
+      }
+    ]
+  },
+  "travel": {
+    "n": 14,
+    "rows": [
+      {
+        "text": "给小学生找个能边玩边学的地方",
+        "label": "亲子",
+        "qwen": "亲子",
+        "joint": "亲子",
+        "rules": "休闲"
+      },
+      {
+        "text": "带娃做科学实验看看星星",
+        "label": "亲子",
+        "qwen": "亲子",
+        "joint": "亲子",
+        "rules": "亲子"
+      },
+      {
+        "text": "想一个人看会儿书，坐在窗边发呆",
+        "label": "休闲",
+        "qwen": "人文",
+        "joint": "休闲",
+        "rules": "休闲"
+      },
+      {
+        "text": "和老朋友一块儿坐坐，慢点走",
+        "label": "休闲",
+        "qwen": "亲子",
+        "joint": "休闲",
+        "rules": "休闲"
+      },
+      {
+        "text": "想尝本地小吃和点心",
+        "label": "美食",
+        "qwen": "美食",
+        "joint": "美食",
+        "rules": "美食"
+      },
+      {
+        "text": "出发前不吃饭，靠一路的小摊填饱肚子",
+        "label": "美食",
+        "qwen": "人文",
+        "joint": "美食",
+        "rules": "美食"
+      },
+      {
+        "text": "喜欢水边栈道和野生动物",
+        "label": "自然",
+        "qwen": "自然",
+        "joint": "自然",
+        "rules": "休闲"
+      },
+      {
+        "text": "沿湖散步顺便看晚霞",
+        "label": "自然",
+        "qwen": "自然",
+        "joint": "自然",
+        "rules": "休闲"
+      },
+      {
+        "text": "想了解旧城区的建筑变迁",
+        "label": "人文",
+        "qwen": "人文",
+        "joint": "人文",
+        "rules": "休闲"
+      },
+      {
+        "text": "想去听历史故事，看看艺术展",
+        "label": "人文",
+        "qwen": "人文",
+        "joint": "人文",
+        "rules": "人文"
+      },
+      {
+        "text": "准备带上相机，想拍一组市井照片",
+        "label": "摄影",
+        "qwen": "人文",
+        "joint": "摄影",
+        "rules": "摄影"
+      },
+      {
+        "text": "适合街拍的地点有哪些",
+        "label": "摄影",
+        "qwen": "自然",
+        "joint": "摄影",
+        "rules": "摄影"
+      },
+      {
+        "text": "想亲手做一只陶碗",
+        "label": "手作",
+        "qwen": "手作",
+        "joint": "手作",
+        "rules": "手作"
+      },
+      {
+        "text": "今天想体验刻印明信片",
+        "label": "手作",
+        "qwen": "亲子",
+        "joint": "亲子",
+        "rules": "休闲"
+      }
+    ],
+    "qwen": 8,
+    "joint": 13,
+    "rules": 9
+  }
+}
