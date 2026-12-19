@@ -1,0 +1,28 @@
+<svg width="1060" height="386" viewBox="0 0 1060 386" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">工单草稿与首条命中的取舍</title>
+<desc id="desc">两种配置各自校准阈值。48条测试里附正确引用的草稿有7条与20条。36条库内问题里首条命中为34条与33条。</desc>
+<rect x="0" y="0" width="1060" height="386" rx="21" fill="#F0F3FA"/>
+<text x="32" y="49" font-size="29" font-family="SimSun, Songti SC, serif" font-weight="700" fill="#112F43" text-anchor="start">48条模拟工单中，哪些可以给出草稿？</text>
+<text x="1027" y="47" font-size="18" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="400" fill="#455E6B" text-anchor="end">90条训练  /  27条验证  /  48条测试</text>
+<path d="M32 73 L1028 73" fill="none" stroke="#CDD7EA" stroke-width="1.5"/>
+<text x="32" y="114" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#455E6B" text-anchor="start">检索配置</text>
+<text x="247" y="114" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#455E6B" text-anchor="start">引用正确的草稿  /  共48条</text>
+<text x="672" y="114" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#455E6B" text-anchor="start">首条命中  /  库内36条</text>
+<text x="32" y="169" font-size="21" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#112F43" text-anchor="start">词频与分类先验</text>
+<rect x="247" y="145" width="282" height="30" rx="6" fill="#DCE4F0"/>
+<rect x="247" y="145" width="41.125" height="30" rx="6" fill="#647990"/>
+<text x="547" y="169" font-size="24" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#647990" text-anchor="start">7 / 48</text>
+<rect x="672" y="145" width="241" height="30" rx="6" fill="#DCE4F0"/>
+<rect x="672" y="145" width="227.611" height="30" rx="6" fill="#647990"/>
+<text x="931" y="169" font-size="24" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#647990" text-anchor="start">34 / 36</text>
+<text x="32" y="241" font-size="21" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#112F43" text-anchor="start">加入语义检索</text>
+<rect x="247" y="217" width="282" height="30" rx="6" fill="#DCE4F0"/>
+<rect x="247" y="217" width="117.5" height="30" rx="6" fill="#334C98"/>
+<text x="547" y="241" font-size="24" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#334C98" text-anchor="start">20 / 48</text>
+<rect x="672" y="217" width="241" height="30" rx="6" fill="#DCE4F0"/>
+<rect x="672" y="217" width="220.917" height="30" rx="6" fill="#334C98"/>
+<text x="931" y="241" font-size="24" font-family="Segoe UI, Arial, sans-serif" font-weight="700" fill="#334C98" text-anchor="start">33 / 36</text>
+<path d="M32 280 L1028 280" fill="none" stroke="#CDD7EA" stroke-width="1.5"/>
+<text x="32" y="321" font-size="22" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" fill="#334C98" text-anchor="start">多给出13条引用正确的草稿，首条命中少1条。</text>
+<text x="32" y="357" font-size="19" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="400" fill="#455E6B" text-anchor="start">两种配置分别在验证集选阈值，库内问题的前三条命中均为36条。12条库外问题全部转人工。</text>
+</svg>
