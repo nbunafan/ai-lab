@@ -1,0 +1,40 @@
+{
+  "torch": "2.13.0+cpu",
+  "numpy": "2.5.1",
+  "train": 23272,
+  "validation": 4105,
+  "test": 6853,
+  "models": [
+    {
+      "seed": 17,
+      "epoch": 40,
+      "validation_macro_f1": 0.4757469820979962,
+      "test": {
+        "accuracy": 0.5501240332701007,
+        "macro_f1": 0.48097298100639063
+      }
+    },
+    {
+      "seed": 42,
+      "epoch": 43,
+      "validation_macro_f1": 0.4717859350825386,
+      "test": {
+        "accuracy": 0.5542098351087115,
+        "macro_f1": 0.4827051926318253
+      }
+    },
+    {
+      "seed": 73,
+      "epoch": 43,
+      "validation_macro_f1": 0.4728605776291748,
+      "test": {
+        "accuracy": 0.5543557566029477,
+        "macro_f1": 0.48506551343276877
+      }
+    }
+  ],
+  "probability_average": {
+    "accuracy": 0.5545016780971838,
+    "macro_f1": 0.484295484835317
+  }
+}

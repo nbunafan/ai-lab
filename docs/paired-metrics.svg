@@ -1,0 +1,59 @@
+<svg width="1040" height="420" viewBox="0 0 1040 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">FER-2013 有效测试集上的七种模型</title>
+<desc id="desc">随机森林与MLP平均概率后，正确数从3834增至3973。横轴从0到60%，以1,434维人脸关键点特征分类。</desc>
+<rect width="1040" height="420" rx="18" fill="#f3f7f5"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="28" y="38" fill="#173f37" text-anchor="start" font-weight="700" font-size="24">FER-2013  /  表情分类对照</text>
+<text x="28" y="66" fill="#4f6860" text-anchor="start" font-weight="500" font-size="15">6,853 张有效图像    ·    准确率条形轴 0–60%</text>
+<text x="28" y="105" fill="#41645c" text-anchor="start" font-weight="600" font-size="15">模型</text>
+<text x="606" y="105" fill="#41645c" text-anchor="end" font-weight="600" font-size="15">准确率</text>
+<text x="711" y="105" fill="#41645c" text-anchor="end" font-weight="600" font-size="15">宏平均 F1</text>
+<text x="28" y="139" fill="#183e37" text-anchor="start" font-weight="700" font-size="17">RF + MLP</text>
+<rect x="198" y="126" width="327" height="14" rx="3" fill="#e2eae6"/>
+<rect x="198" y="126" width="315.96" height="14" rx="3" fill="#128360"/>
+<text x="606" y="139" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">57.97%</text>
+<text x="711" y="139" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">54.11%</text>
+<text x="28" y="178" fill="#183e37" text-anchor="start" font-weight="500" font-size="17">LightGBM + RF</text>
+<rect x="198" y="165" width="327" height="14" rx="3" fill="#e2eae6"/>
+<rect x="198" y="165" width="310.63" height="14" rx="3" fill="#89aea4"/>
+<text x="606" y="178" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">57.00%</text>
+<text x="711" y="178" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">53.44%</text>
+<text x="28" y="217" fill="#183e37" text-anchor="start" font-weight="500" font-size="17">LightGBM</text>
+<rect x="198" y="204" width="327" height="14" rx="3" fill="#e2eae6"/>
+<rect x="198" y="204" width="304.91" height="14" rx="3" fill="#3e678c"/>
+<text x="606" y="217" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">55.95%</text>
+<text x="711" y="217" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">52.33%</text>
+<text x="28" y="256" fill="#183e37" text-anchor="start" font-weight="500" font-size="17">Extra Trees</text>
+<rect x="198" y="243" width="327" height="14" rx="3" fill="#e2eae6"/>
+<rect x="198" y="243" width="304.19" height="14" rx="3" fill="#89aea4"/>
+<text x="606" y="256" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">55.81%</text>
+<text x="711" y="256" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">52.48%</text>
+<text x="28" y="295" fill="#183e37" text-anchor="start" font-weight="500" font-size="17">MLP</text>
+<rect x="198" y="282" width="327" height="14" rx="3" fill="#e2eae6"/>
+<rect x="198" y="282" width="303.08" height="14" rx="3" fill="#89aea4"/>
+<text x="606" y="295" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">55.61%</text>
+<text x="711" y="295" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">51.47%</text>
+<text x="28" y="334" fill="#183e37" text-anchor="start" font-weight="500" font-size="17">Random Forest</text>
+<rect x="198" y="321" width="327" height="14" rx="3" fill="#e2eae6"/>
+<rect x="198" y="321" width="302.76" height="14" rx="3" fill="#89aea4"/>
+<text x="606" y="334" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">55.55%</text>
+<text x="711" y="334" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">51.90%</text>
+<text x="28" y="373" fill="#183e37" text-anchor="start" font-weight="500" font-size="17">PyTorch MLP × 3</text>
+<rect x="198" y="360" width="327" height="14" rx="3" fill="#e2eae6"/>
+<rect x="198" y="360" width="302.2" height="14" rx="3" fill="#89aea4"/>
+<text x="606" y="373" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">55.45%</text>
+<text x="711" y="373" fill="#173f37" text-anchor="end" font-weight="500" font-size="17">48.43%</text>
+<rect x="740" y="20" width="278" height="380" rx="12" fill="#143b34"/>
+<text x="764" y="57" fill="#c2e8c8" text-anchor="start" font-weight="700" font-size="18">LightGBM → RF + MLP</text>
+<text x="764" y="96" fill="#e6efe9" text-anchor="start" font-weight="500" font-size="17">净增正确样本</text>
+<text x="764" y="157" fill="#cbf6a1" text-anchor="start" font-weight="700" font-size="54">+139</text>
+<text x="764" y="194" fill="#ffffff" text-anchor="start" font-weight="500" font-size="17">纠正 780   /   新增错误 641</text>
+<rect x="764" y="221" width="228" height="1" rx="0" fill="#4f7367"/>
+<text x="764" y="260" fill="#e6efe9" text-anchor="start" font-weight="500" font-size="16">按真实类别看净变化</text>
+<text x="764" y="296" fill="#e6efe9" text-anchor="start" font-weight="500" font-size="17">恐惧</text>
+<text x="990" y="296" fill="#cbf6a1" text-anchor="end" font-weight="700" font-size="18">+125</text>
+<text x="764" y="330" fill="#e6efe9" text-anchor="start" font-weight="500" font-size="17">悲伤</text>
+<text x="990" y="330" fill="#cbf6a1" text-anchor="end" font-weight="700" font-size="18">+51</text>
+<text x="764" y="364" fill="#e6efe9" text-anchor="start" font-weight="500" font-size="17">中性</text>
+<text x="990" y="364" fill="#ffc29e" text-anchor="end" font-weight="700" font-size="18">-20</text>
+</g></svg>

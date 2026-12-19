@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ReviewLab · 表情分类模型对比</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="wrap nav">
+    <div class="brand"><img src="favicon.svg" alt="" width="33" height="33">ReviewLab</div>
+    <span class="divider"></span><span class="module">视觉模型评测</span>
+    <div class="spacer"></div>
+    <button id="about" class="link">数据与方法</button>
+    <button id="export" class="outline"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>导出报告</button>
+  </div></header>
+  <main class="wrap">
+    <div id="notice" role="alert" hidden></div>
+    <div class="intro">
+      <div><div class="eyebrow"><i></i> FER-2013 <b>/</b> 7 类表情</div>
+        <h1>换一个模型，哪些样本判对了？</h1>
+        <p id="coverage">正在读取配对统计…</p>
+      </div>
+      <div class="models">
+        <label>基准模型<select id="base" aria-label="基准模型"></select></label>
+        <button class="swap" id="swap" aria-label="交换两侧模型" title="交换两侧模型"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg></button>
+        <label>候选模型<select id="candidate" aria-label="候选模型"></select></label>
+      </div>
+    </div>
+    <section class="summary" id="summary" aria-label="对比摘要" aria-live="polite"></section>
+    <div class="grid">
+      <section class="card confusion">
+        <div class="cardTitle"><h2>候选模型混淆矩阵</h2><div class="switch" role="group" aria-label="单元格显示">
+          <button id="raw" aria-pressed="true">样本数</button><button id="ratio" aria-pressed="false">按行占比</button>
+        </div></div>
+        <p class="caption">行是真实标签，列是预测标签。选择错分格可查看该组样本。</p>
+        <div class="tableScroll"><table id="matrix" aria-label="候选模型混淆矩阵"></table></div>
+        <div class="legend"><i></i>预测正确<i></i>预测错误<span>颜色深浅按行内占比计算</span></div>
+      </section>
+      <section class="card shifts">
+        <div class="cardTitle"><h2>各类别的净变化</h2><span>单位为个</span></div>
+        <p class="caption">按真实标签统计纠正数减去新增错误数。</p>
+        <div id="bars"></div>
+        <p id="takeaway"></p>
+      </section>
+    </div>
+    <section class="card review">
+      <div class="cardTitle"><h2>错分复核</h2><span id="storeMode"></span></div>
+      <div class="reviewbody">
+        <div><div class="fieldLabel">候选模型的错分组</div><select id="pair" aria-label="错分组"></select>
+          <p id="detail"></p></div>
+        <div><label for="state" class="fieldLabel">复核状态</label>
+          <select id="state"><option value="todo">待复核</option><option value="reviewing">复核中</option><option value="done">已复核</option></select>
+        </div>
+        <div><label for="note" class="fieldLabel">复核笔记</label>
+          <textarea id="note" rows="2" maxlength="240" placeholder="写下要检查的类别差异或下一步实验"></textarea></div>
+        <button class="primary" id="save">保存记录</button>
+      </div>
+      <div id="result" role="status"></div>
+    </section>
+    <footer><span>ReviewLab / 478 个三维关键点</span><span id="footerCount"></span></footer>
+  </main>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <div class="cardTitle"><h2 id="helpTitle">数据与方法</h2><button class="link" id="close">关闭</button></div>
+    <h3>哪些样本进入评测？</h3>
+    <p>FER-2013 测试集有 7,178 张图像。MediaPipe 成功提取 6,853 组人脸关键点，325 张提取失败。模型准确率和宏平均 F1 均基于提取成功的样本。</p>
+    <h3>怎样比较两个模型？</h3>
+    <p>每条记录按真实标签、基准预测、候选预测进行配对计数。基准判错且候选判对记为纠正，反向记为新增错误。两者相减就是净增正确数。百分比先按原始计数计算，再四舍五入。</p>
+    <p>宏平均 F1 对七个类别的 F1 等权平均。矩阵中每格的行内占比以该行全部样本为分母。</p>
+    <h3>模型与复核记录</h3>
+    <p>六个原始方案来自视觉计算课程项目。PyTorch MLP × 3 是后续对照实验，使用独立的训练集内验证划分。页面只提供汇总数据，复核对象为错分组。导出文件包含当前比较和候选模型已保存的复核笔记。</p>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

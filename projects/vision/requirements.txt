@@ -1,0 +1,7 @@
+joblib
+lightgbm
+matplotlib
+mediapipe==0.10.21
+numpy
+opencv-contrib-python
+scikit-learn
