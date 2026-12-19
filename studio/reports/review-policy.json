@@ -1,0 +1,73 @@
+{
+  "version": "demo-1",
+  "signatures": {
+    "desk/train.tsv": "bbd5dbf25cc50c0c7294a29a97880e12a3a8c23e1ab9d3f2c43927671538a707",
+    "desk/validation.tsv": "39a83d94a3a30ec7e1fe084f053f7908b28988607b0af3804c0935dfdff68f6d",
+    "desk/engine.py": "eb89f5c1a1575e0204de745c2bb25fe5bd3c17424f2eb0df5c446ee30406541c",
+    "desk/knowledge.py": "2ac7e642aff877655447a372f6db15fc6f41941423e9059b64e4427cb76840b2",
+    "review_policy.py": "8a86ff1eea89ade11ae58b85c07cefdf3055064d63af2045576b59cb0255daac"
+  },
+  "labels_sha256": "0245506d5ba3fe58fdc197f53ef1ba88028fb6fe173316ed29e70f014e777ca8",
+  "original": {
+    "semantic": 0.5,
+    "lexical": 0.08,
+    "gap": 0.015
+  },
+  "single": {
+    "minimum": 0.27,
+    "gap": 0.0,
+    "n": 27,
+    "correct": 1,
+    "wrong": 0,
+    "held": 26,
+    "accepted": 1,
+    "precision": 1.0,
+    "coverage": 0.037037,
+    "unknown": 9,
+    "unknown_held": 9,
+    "specialist": 4,
+    "specialist_held": 4,
+    "utility": 1
+  },
+  "dual": {
+    "minimum": 0.26,
+    "gap": 0.025,
+    "n": 27,
+    "correct": 10,
+    "wrong": 1,
+    "held": 16,
+    "accepted": 11,
+    "precision": 0.909091,
+    "coverage": 0.407407,
+    "unknown": 9,
+    "unknown_held": 8,
+    "specialist": 4,
+    "specialist_held": 4,
+    "utility": 5
+  },
+  "scores": [
+    0.0,
+    0.16,
+    0.18,
+    0.2,
+    0.22,
+    0.23,
+    0.24,
+    0.25,
+    0.26,
+    0.27,
+    0.28
+  ],
+  "gaps": [
+    0.0,
+    0.002,
+    0.005,
+    0.01,
+    0.015,
+    0.02,
+    0.025,
+    0.03,
+    0.04
+  ],
+  "penalty": 5
+}
